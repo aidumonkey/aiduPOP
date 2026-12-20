@@ -316,7 +316,7 @@ tests/
 
 ```bash
 # 克隆（aiduPOP 本仓；上游 hermes-lark-streaming 仅供溯源，见 README 致谢）
-git clone https://github.com/monkey2jack/aiduPOP.git
+git clone https://gitee.com/monkey2jack/aiduPOP.git
 
 # 安装到 Hermes
 hermes plugins install /path/to/hermes-lark-streaming
@@ -337,7 +337,7 @@ $HERMES_PYTHON -m pytest tests/e2e/ -v
 # 清理 + 重装
 $HERMES_PYTHON ~/.hermes/plugins/hermes-lark-streaming/__main__.py cleanup
 hermes plugins uninstall hermes-lark-streaming
-git clone https://github.com/monkey2jack/aiduPOP.git
+git clone https://gitee.com/monkey2jack/aiduPOP.git
 cp -r aiduPOP ~/.hermes/plugins/hermes-lark-streaming
 hermes gateway restart
 ```

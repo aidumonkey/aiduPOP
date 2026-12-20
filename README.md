@@ -1,7 +1,7 @@
 # <b style="color:#000000">ai</b><b style="color:#525252">du</b><b style="color:#1F4E79">POP</b>·<b style="color:#000000">爱</b><b style="color:#525252">嘟</b><b style="color:#1F4E79">泡波卡</b> — Hermes Agent 飞书泡波卡
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/monkey2jack/monkey2jack/main/assets/aidu-human-connection-20261113.png" alt="aidu 人机连接" width="100%">
+  <img src="assets/aidu-human-connection-20261113.png" alt="aidu 人机连接" width="100%">
 </p>
 
 > **泡波样式（Bubble Wave）——够灵动，够透明，够治愈**
@@ -14,11 +14,11 @@
 美不是装饰，而是信息该在的位置，刚好在那里。
 ```
 
-[![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com/monkey2jack/aiduPOP/main/plugin.yaml&query=%24.version&label=version&color=brightgreen)](https://github.com/monkey2jack/aiduPOP)
+[![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fgitee.com%2Fmonkey2jack%2FaiduPOP%2Fraw%2Fmain%2Fplugin.yaml&query=%24.version&label=version&color=brightgreen)](https://gitee.com/monkey2jack/aiduPOP)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-yellow.svg)](https://www.python.org/)
 [![Built on hermes-lark-streaming](https://img.shields.io/badge/built%20on-hermes--lark--streaming-orange.svg)](https://gitee.com/Aowen-Nowor/hermes-lark-streaming)
-[![Aidu](https://img.shields.io/badge/aiduPOP-·爱嘟泡波卡-ff69b4.svg)](https://github.com/monkey2jack/aiduPOP)
+[![Aidu](https://img.shields.io/badge/aiduPOP-·爱嘟泡波卡-ff69b4.svg)](https://gitee.com/monkey2jack/aiduPOP)
 
 **中文** | **[📖 English](README_EN.md)**
 
@@ -144,7 +144,7 @@
 方式一 · 作为 Hermes 目录插件（GitHub，推荐）：
 
 ```bash
-git clone https://github.com/monkey2jack/aiduPOP.git
+git clone https://gitee.com/monkey2jack/aiduPOP.git
 cp -r aiduPOP ~/.hermes/plugins/hermes-lark-streaming
 hermes gateway restart
 ```
