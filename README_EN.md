@@ -14,16 +14,16 @@ Transparent is not dumping logs, but letting you see what the AI is thinking at 
 Beautiful is not decoration, but the right information being exactly where it belongs.
 ```
 
-[![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fgitee.com%2Fmonkey2jack%2FaiduPOP%2Fraw%2Fmain%2Fplugin.yaml&query=%24.version&label=version&color=brightgreen)](https://gitee.com/monkey2jack/aiduPOP)
+[![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fgitlab.com%2Fmonkey2jack%2FaiduPOP%2F-%2Fraw%2Fmain%2Fplugin.yaml&query=%24.version&label=version&color=brightgreen)](https://gitlab.com/monkey2jack/aiduPOP)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-yellow.svg)](https://www.python.org/)
 [![Built on hermes-lark-streaming](https://img.shields.io/badge/built%20on-hermes--lark--streaming-orange.svg)](https://gitee.com/Aowen-Nowor/hermes-lark-streaming)
-[![Aidu](https://img.shields.io/badge/aiduPOP-·爱嘟泡波卡-ff69b4.svg)](https://gitee.com/monkey2jack/aiduPOP)
+[![Aidu](https://img.shields.io/badge/aiduPOP-·爱嘟泡波卡-ff69b4.svg)](https://gitlab.com/monkey2jack/aiduPOP)
 
 **[📖 中文文档](README.md)** | **English**
 
 <!-- distribution-policy: github-source-only -->
-> **Distribution (GitHub/Gitee):** aiduPOP no longer publishes or maintains packages on PyPI or GHCR. Install it as a Hermes plugin from GitHub/Gitee. Local editable installs from a cloned source tree are for development and testing only.
+> **Distribution (GitLab/Gitee):** aiduPOP no longer publishes or maintains packages on PyPI or GHCR. Install it as a Hermes plugin from GitLab/Gitee. Local editable installs from a cloned source tree are for development and testing only.
 
 ---
 
@@ -142,7 +142,7 @@ Beautiful is not decoration, but the right information being exactly where it be
 Option 1 · as a Hermes directory plugin (GitHub, recommended):
 
 ```bash
-git clone https://gitee.com/monkey2jack/aiduPOP.git
+git clone https://gitlab.com/monkey2jack/aiduPOP.git
 cp -r aiduPOP ~/.hermes/plugins/hermes-lark-streaming
 hermes gateway restart
 ```
