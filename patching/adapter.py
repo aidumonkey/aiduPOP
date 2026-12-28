@@ -586,8 +586,7 @@ def _wrap_feishu_adapter_send_clarify(orig_send_clarify: Callable) -> Callable:
             _register_gateway_card(card_msg_id, chat_id=chat_id, card_id=None, category="clarify")
 
             try:
-                from tools.clarify_gateway import mark_awaiting_text
-                mark_awaiting_text(clarify_id)
+                _mark_clarify_awaiting_text(clarify_id)
                 _logger.debug("clarify card: mark_awaiting_text called for clarify_id=%s", (clarify_id or "?")[:12])
             except (ImportError, Exception) as e:
                 _logger.debug("clarify card: mark_awaiting_text failed (%s), card callback will handle resolution", e)
@@ -1822,6 +1821,29 @@ def _read_gateway_multi_select(clarify_id: str) -> bool | None:
         return None
 
 
+def _mark_clarify_awaiting_text(clarify_id: str) -> Any:
+    """Arm the host's text capture for a rendered choice card.
+
+    The host treats a typed in-range number (or an exact label) as a choice pick
+    unless the entry is flagged ``literal_text`` — a flag its own adapters set
+    when the person taps "Other". A native card has no "Other" tap: its input box
+    is always the person's own answer, so a literal answer such as "2" would
+    otherwise be silently rewritten to option 2. Flag it only when the host
+    supports the keyword, so older hosts keep their current behavior.
+    """
+    from tools.clarify_gateway import mark_awaiting_text
+
+    try:
+        import inspect
+
+        supports_literal = "literal" in inspect.signature(mark_awaiting_text).parameters
+    except (TypeError, ValueError):  # C callables / opaque doubles: stay on the old call
+        supports_literal = False
+    if supports_literal:
+        return mark_awaiting_text(clarify_id, literal=True)
+    return mark_awaiting_text(clarify_id)
+
+
 def _build_clarify_pending_card(
     *, question: str, choices: list[str] | None, clarify_id: str, multi_select: bool
 ) -> dict[str, Any]:
@@ -1986,9 +2008,7 @@ def _wrap_feishu_adapter_send_clarify(orig_send_clarify: Callable) -> Callable:
             _register_gateway_card(card_msg_id, chat_id=chat, card_id=None, category="clarify")
 
             try:
-                from tools.clarify_gateway import mark_awaiting_text
-
-                await _await_if_needed(mark_awaiting_text(cid))
+                await _await_if_needed(_mark_clarify_awaiting_text(cid))
             except Exception:  # noqa: BLE001 - optional host lifecycle marker
                 _logger.debug("clarify card: mark_awaiting_text unavailable", exc_info=True)
 

@@ -238,6 +238,28 @@ See [docs/CUSTOMIZATIONS.md](docs/CUSTOMIZATIONS.md) for the full list of custom
 
 ## Latest release improvements
 
+### f0.1 (2026-12-28) — Hermes v1.1.2 maintenance · clarify answers delivered verbatim
+
+> Public release identifier `f0.1`; the code version is whatever the dynamic badge above reads
+> from `plugin.yaml`. From this release aiduPOP
+> shares the f-generation versioning scheme with aiduMEI and aiduCAT — see
+> [docs/VERSIONING.md](docs/VERSIONING.md).
+
+- **Clarify answers are no longer mistaken for option numbers**: since Hermes v1.1.x the host
+  reads an in-range number typed into a clarify prompt as an option index, and only treats it as
+  free text after the person taps "Other". A native clarify card has no "Other" tap — its input box
+  *is* the person's own answer — so typing `2` was silently rewritten to option 2. The card now
+  flags the answer as literal whenever the host supports the keyword; older hosts keep their
+  existing call shape and never raise.
+- **Load-timeout protection**: the deployment sets Hermes `plugins.load_timeout_seconds` to 30s so a
+  busy restart cannot time the plugin out and drop `/aowen` command registration.
+- **Version guard upgraded**: shape assertions replace the version allow-list, so bumping the
+  version no longer requires editing the guard; 4 new clarify regression tests added.
+- **Measured**: full offline suite **1067 passed**; on real Hermes v1.1.2 every patch landed and
+  the Feishu connection came up normally.
+
+**Previous release (v2.8 / 2.7 patch line)**
+
 - **Webui signature compatibility**: the run wrapper now preserves the real method signature, so webui checks no longer misread parameters.
 - **Footer context limit fix**: the context limit is read from the compressor, so the footer no longer shows 0.
 - **Startup dependency sync**: the `pyproject.toml` author field is fixed, so `pm sync` completes.

@@ -1,8 +1,58 @@
 # 分发现状（v2.4 起）
 
 > 自 v2.4 起，aiduPOP **不再通过 PyPI 或 GHCR 发布与维护安装包**；唯一官方安装方式为
-> Hermes 插件（GitHub/Gitee 源码安装）。下方历史条目中关于 PyPI 双包名、GHCR Docker
+> Hermes 插件（GitLab/Gitee 源码安装）。下方历史条目中关于 PyPI 双包名、GHCR Docker
 > 三方式安装的记录，描述的是**当时**的事实，相关管道已随停止分发一并退役。
+>
+> **版本世代**：自 f0.1 起与 aiduMEI / aiduCAT 统一为 f 世代（见 `docs/VERSIONING.md`）。
+> 下方 v2.x 条目是当时的真实版本事实，原样留存，不改写。
+
+---
+
+## f0.1 (2026-12-28) — Hermes v1.1.2 例行保养 · 澄清答案原样送达 · 版本世代统一
+
+> 包版本 `0.1.0`（PEP 440，对应逻辑代码标识 `f0.1.0`），对外发行标识 `f0.1`。基线：Hermes v1.1.2（`d8778557d3`）。
+
+### 🐛 修复
+
+- **澄清卡输入框答案被误当选项序号（功能性）**：Hermes v1.1.x 起 `mark_awaiting_text`
+  新增 `literal` 关键字，未标记时宿主把用户输入的范围内数字当作选项序号，官方适配器
+  仅在点击「其他」后置该标记。aiduPOP 原生澄清卡没有「其他」按钮——输入框本身就是
+  「自己的回答」，因此纯数字答案（如 `2`）会被宿主静默改写成第 2 个选项。现统一经
+  `_mark_clarify_awaiting_text()` 在宿主支持该关键字时传 `literal=True`；老宿主保持
+  原调用形状，不触发 `TypeError`。两条澄清投递路径（legacy / native）同时收口。
+
+### 🛡️ 稳定性
+
+- **Hermes 版本探测失真修复**：`hermes update` 只切换 checkout，不重建 editable 安装的
+  dist-info，导致 `importlib.metadata` 长期停在旧版本（线上实测报 `1.0.6`，实际 `1.1.2`），
+  日志与 doctor 误报、依赖版本判断也跟着偏。探测优先级改为
+  「宿主运行时身份 `hermes_cli.version_info` → 惰性 `__version__` → 安装元数据」，
+  且前者返回 `unknown` 时不遮蔽后续可用来源。真机复核已正确报出 `1.1.2`。
+- **插件加载超时防护（运维项）**：Hermes 默认 `plugins.load_timeout_seconds=10`，
+  实测本插件在更新重启等高负载场景加载可达 6.7s，历史上已发生 2 次
+  `load timed out after 10s` 并导致 `register_hook()` 被丢弃（`/aowen` 命令失效）。
+  部署侧配置调整为 30s（Hermes 官方支持，上限 600s）。
+
+### 🏷️ 版本与文档
+
+- **版本世代统一为 f0（双值映射）**：`plugin.yaml` 单一真相源写 `version: "0.1.0"`（PEP 440 包版本）
+  与 `release_version: "f0.1"`（对外标识）；逻辑代码标识为 `f0.1.0`。对外 Tag 与 Release 标题
+  均为纯 `f0.1`（逐字相同）。注：包版本不能带 `f` 前缀，否则 `setuptools` 抛 `InvalidVersion`。
+  版本守卫同时断言 `packaging.version.Version` 可解析与映射一致。
+- **版本守卫升级**：`tests/test_fork_version_guard.py` 由「白名单枚举 v2.x」改为
+  「f 世代形态断言」（代码版 `f<major>.<minor>.<patch>`，对外标识为其前两段），升版无需改守卫。
+- **新增回归**：`tests/test_clarify_literal_text.py` 4 项，覆盖新宿主传 literal、
+  老宿主保持旧调用、签名不可读时回退、awaitable 透传；
+  `tests/test_hermes_version_detect.py` 4 项，覆盖三级探测优先级与 unknown 不遮蔽。
+- **版本政策成文**：新增 `docs/VERSIONING.md`（f 世代形态、递进规则、双仓同号、Release 铁律）。
+- **仓库主战场**：GitLab 主仓 + Gitee 镜像，GitHub 只读备份。
+
+### ✅ 实测
+
+- 全量离线测试 **1067 passed**（基线 1058 + 澄清回归 4 + 版本探测回归 4 + 版本守卫 1），22.46s。
+- Hermes v1.1.2 真机：GatewayRunner 5 方法、FeishuAdapter 真身类、AIAgent.run_conversation、
+  conversation_loop、cron.scheduler 补丁全部命中；飞书 WS 正常连接。
 
 ---
 

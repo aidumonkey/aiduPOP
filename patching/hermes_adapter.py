@@ -18,24 +18,47 @@ class HermesCompat:
         self._resolve_modules()
     
     def _detect_version(self) -> None:
-        """Detect Hermes version from various sources."""
+        """Detect the version of the Hermes actually running this process.
+
+        The checkout is authoritative: an editable install's dist-info can be far
+        older than the code (``hermes update`` swaps the tree without rebuilding
+        that metadata), so package metadata alone reported a stale version.
+        Prefer the host's own runtime identity, then its lazy ``__version__``,
+        and only then fall back to installed metadata.
+        """
         self.hermes_version: str = "unknown"
-        
-        # Try importlib.metadata
+
+        # 1. Host runtime identity (install stamp / live git) — matches the code.
         try:
-            from importlib.metadata import version
-            self.hermes_version = version("hermes-agent")
+            from hermes_cli.version_info import get_version_info
+
+            info = get_version_info()
+            candidate = str(getattr(info, "base_version", "") or "")
+            if candidate and candidate != "unknown":
+                self.hermes_version = candidate
         except Exception:
-            _logger.debug("HLS: importlib.metadata version lookup failed", exc_info=True)
-        
-        # Try __version__ attribute
+            _logger.debug("HLS: hermes_cli.version_info lookup failed", exc_info=True)
+
+        # 2. Lazy package attribute (reads the install stamp on modern hosts).
         if self.hermes_version == "unknown":
             try:
                 import hermes_cli
-                self.hermes_version = getattr(hermes_cli, "__version__", "unknown")
+
+                candidate = str(getattr(hermes_cli, "__version__", "") or "")
+                if candidate and candidate != "unknown":
+                    self.hermes_version = candidate
             except Exception:
                 _logger.debug("HLS: hermes_cli version lookup failed", exc_info=True)
-        
+
+        # 3. Installed distribution metadata — may lag the checkout.
+        if self.hermes_version == "unknown":
+            try:
+                from importlib.metadata import version
+
+                self.hermes_version = version("hermes-agent")
+            except Exception:
+                _logger.debug("HLS: importlib.metadata version lookup failed", exc_info=True)
+
         _logger.info("HLS: Hermes version detected: %s", self.hermes_version)
     
     def _resolve_modules(self) -> None:

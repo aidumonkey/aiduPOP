@@ -19,6 +19,8 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 _ALLOWED = {
     "plugin.yaml",              # 单一真相源
     "docs/CHANGELOG.md",        # 历史叙述：每个版本的发布说明
+    "docs/VERSIONING.md",       # 版本治理政策：需要举例当前映射形态
+    "pyproject.toml",           # dynamic = ["version"]，不含包版本；依赖下限如 ruff>=0.1.0 与纯数字版本同形
     "tests/test_version_single_source.py",  # 本守卫（读逻辑里会提到字段名）
     "tests/test_fork_version_guard.py",     # 双向版本分叉策略守卫（显式允许策略值）
     "tests/test_v270_clarify_lifecycle.py", # 历史回归夹具的版本命名

@@ -1,5 +1,9 @@
 name: hermes-lark-streaming
-version: "2.8"
+version: "0.1.0"
+# Public release identifier (Tag & Release title must be pure: f0.1).
+# Kept separate from `version` because Python packaging (PEP 440) requires
+# versions to start with a digit; `plugin.yaml` stays the single source for both.
+release_version: "f0.1"
 description: "Lark (Feishu) CardKit v2.0 streaming cards for Hermes Agent with aiduPOP customizations, real-time AI response display, typewriter effect, tool panels, and reasoning"
 author: Aowen-Nowor
 kind: standalone
