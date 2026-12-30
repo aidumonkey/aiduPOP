@@ -16,7 +16,7 @@ Transparent is not dumping logs, but letting you see what the AI is thinking at 
 Beautiful is not decoration, but the right information being exactly where it belongs.
 ```
 
-[![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Faidumonkey%2FaiduPOP%2Fmain%2Fplugin.yaml&query=%24.version&label=version&color=brightgreen)](https://github.com/aidumonkey/aiduPOP)
+[![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Faidumonkey%2FaiduPOP%2Fmain%2Fplugin.yaml&query=%24.release_version&label=release&color=brightgreen)](https://github.com/aidumonkey/aiduPOP)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-yellow.svg)](https://www.python.org/)
 [![Built on hermes-lark-streaming](https://img.shields.io/badge/built%20on-hermes--lark--streaming-orange.svg)](https://gitee.com/Aowen-Nowor/hermes-lark-streaming)
@@ -25,7 +25,7 @@ Beautiful is not decoration, but the right information being exactly where it be
 **[📖 中文文档](README.md)** | **English**
 
 <!-- distribution-policy: github-source-only -->
-> **Distribution (GitLab/Gitee):** aiduPOP no longer publishes or maintains packages on PyPI or GHCR. Install it as a Hermes plugin from GitLab/Gitee. Local editable installs from a cloned source tree are for development and testing only.
+> **Distribution (GitHub):** aiduPOP no longer publishes or maintains packages on PyPI or GHCR. Install it as a Hermes plugin from GitHub. Local editable installs from a cloned source tree are for development and testing only.
 
 ---
 

@@ -31,11 +31,10 @@
 
 ## 3. 双仓同号
 
-- 主仓（战场）：GitLab `monkey2jack/aiduPOP`
-- 镜像：Gitee `monkey2jack/aiduPOP`
-- 只读备份：GitHub `monkey2jack/aiduPOP`（不 push）
+- 主仓：`GitHub` `https://github.com/aidumonkey/aiduPOP`（公开，唯一维护仓）
+- Gitee / GitLab：已停用，不再同步或巡检。
 
-两仓同一版本号、同一提交。
+同一 main 分支提交；代码与历史 tag/release 保持一致。
 
 ## 4. 铁律
 

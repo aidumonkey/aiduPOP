@@ -81,7 +81,7 @@ def _bootstrap_package() -> None:
         "Error: Cannot locate hermes_lark_streaming package.\n"
         "\n"
         "Possible fixes:\n"
-        "  1. Install from GitHub: hermes plugins install https://github.com/monkey2jack/aiduPOP\n"
+        "  1. Install from GitHub: hermes plugins install https://github.com/aidumonkey/aiduPOP\n"
         "  2. Run directly:        $HERMES_PYTHON /path/to/aiduPOP/__main__.py status\n"
         "  3. Set PYTHONPATH:      PYTHONPATH=~/.hermes/plugins $HERMES_PYTHON -m hermes_lark_streaming status",
         file=sys.stderr,

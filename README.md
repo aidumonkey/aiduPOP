@@ -16,7 +16,7 @@
 美不是装饰，而是信息该在的位置，刚好在那里。
 ```
 
-[![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Faidumonkey%2FaiduPOP%2Fmain%2Fplugin.yaml&query=%24.version&label=version&color=brightgreen)](https://github.com/aidumonkey/aiduPOP)
+[![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Faidumonkey%2FaiduPOP%2Fmain%2Fplugin.yaml&query=%24.release_version&label=release&color=brightgreen)](https://github.com/aidumonkey/aiduPOP)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-yellow.svg)](https://www.python.org/)
 [![Built on hermes-lark-streaming](https://img.shields.io/badge/built%20on-hermes--lark--streaming-orange.svg)](https://gitee.com/Aowen-Nowor/hermes-lark-streaming)
@@ -25,7 +25,7 @@
 **中文** | **[📖 English](README_EN.md)**
 
 <!-- distribution-policy: github-source-only -->
-> **分发说明（GitLab/Gitee）**：aiduPOP 不再通过 PyPI 或 GHCR 发布和维护安装包。请使用 Hermes 插件从 GitLab/Gitee 安装；源码目录中的本地开发安装仅用于开发与测试。
+> **分发说明（GitHub）**：aiduPOP 不再通过 PyPI 或 GHCR 发布和维护安装包。请使用 Hermes 插件从 GitHub 安装；源码目录中的本地开发安装仅用于开发与测试。
 
 ---
 
