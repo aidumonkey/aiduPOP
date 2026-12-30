@@ -16,11 +16,11 @@
 美不是装饰，而是信息该在的位置，刚好在那里。
 ```
 
-[![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fgitlab.com%2Fmonkey2jack%2FaiduPOP%2F-%2Fraw%2Fmain%2Fplugin.yaml&query=%24.version&label=version&color=brightgreen)](https://gitlab.com/monkey2jack/aiduPOP)
+[![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Faidumonkey%2FaiduPOP%2Fmain%2Fplugin.yaml&query=%24.version&label=version&color=brightgreen)](https://github.com/aidumonkey/aiduPOP)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-yellow.svg)](https://www.python.org/)
 [![Built on hermes-lark-streaming](https://img.shields.io/badge/built%20on-hermes--lark--streaming-orange.svg)](https://gitee.com/Aowen-Nowor/hermes-lark-streaming)
-[![Aidu](https://img.shields.io/badge/aiduPOP-·爱嘟泡波卡-ff69b4.svg)](https://gitlab.com/monkey2jack/aiduPOP)
+[![Aidu](https://img.shields.io/badge/aiduPOP-·爱嘟泡波卡-ff69b4.svg)](https://github.com/aidumonkey/aiduPOP)
 
 **中文** | **[📖 English](README_EN.md)**
 
@@ -146,7 +146,7 @@
 方式一 · 作为 Hermes 目录插件（GitHub，推荐）：
 
 ```bash
-git clone https://gitlab.com/monkey2jack/aiduPOP.git
+git clone https://github.com/aidumonkey/aiduPOP.git
 cp -r aiduPOP ~/.hermes/plugins/hermes-lark-streaming
 hermes gateway restart
 ```
